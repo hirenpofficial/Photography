@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 # Update the host below to your published address before submitting to search engines.
-Sitemap: https://username.github.io/photography-portfolio/sitemap.xml
+Sitemap: https://hirenpofficial.github.io/Photography/sitemap.xml
