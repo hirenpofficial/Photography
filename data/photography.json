@@ -1,0 +1,940 @@
+{
+  "business": {
+    "name": "Aperture & Light",
+    "shortName": "Aperture",
+    "kicker": "Photography Studio",
+    "tagline": "Capturing moments. Creating memories.",
+    "phone": "+91 99999 99999",
+    "email": "hello@apertureandlight.example",
+    "whatsapp": "919999999999",
+    "whatsappMessage": "Hello! I would like to know more about your photography packages.",
+    "location": "Surat, Gujarat, India",
+    "serviceArea": "Based in Surat. Available across Gujarat, Rajasthan and Maharashtra — and happy to travel wherever the story takes us.",
+    "hours": "Monday – Saturday, 10:00 – 19:00",
+    "social": [
+      {
+        "label": "Instagram",
+        "icon": "bi-instagram",
+        "url": "https://instagram.com/"
+      },
+      {
+        "label": "Facebook",
+        "icon": "bi-facebook",
+        "url": "https://facebook.com/"
+      },
+      {
+        "label": "YouTube",
+        "icon": "bi-youtube",
+        "url": "https://youtube.com/"
+      },
+      {
+        "label": "Pinterest",
+        "icon": "bi-pinterest",
+        "url": "https://pinterest.com/"
+      }
+    ]
+  },
+  "site": {
+    "baseUrl": "https://username.github.io/photography-portfolio/",
+    "shareImage": "images/site/og-default.webp",
+    "placeholderImage": "images/site/placeholder.webp",
+    "bookingLabel": "Book a Shoot",
+    "bookingHref": "contact.html",
+    "contactFormEndpoint": "",
+    "copyright": "Aperture & Light Photography",
+    "credit": "Demo photographs are CC0 (public domain) from StockSnap.io and the WordPress Photo Directory via Openverse — see images/CREDITS.md."
+  },
+  "navigation": [
+    {
+      "label": "Home",
+      "href": "index.html"
+    },
+    {
+      "label": "Portfolio",
+      "href": "gallery.html",
+      "children": "categories"
+    },
+    {
+      "label": "Services",
+      "href": "index.html#services"
+    },
+    {
+      "label": "About",
+      "href": "about.html"
+    },
+    {
+      "label": "Contact",
+      "href": "contact.html"
+    }
+  ],
+  "home": {
+    "hero": {
+      "eyebrow": "Capturing stories",
+      "title": "That last",
+      "titleAccent": "forever",
+      "subtitle": "Wedding · Pre-Wedding · Portrait · Events",
+      "image": "images/site/hero.webp",
+      "actions": [
+        {
+          "label": "View Portfolio",
+          "href": "gallery.html",
+          "style": "primary"
+        },
+        {
+          "label": "Book a Shoot",
+          "href": "contact.html",
+          "style": "ghost"
+        }
+      ]
+    },
+    "intro": {
+      "eyebrow": "Welcome",
+      "title": "We don't just take photographs. We preserve how the moment felt.",
+      "text": "A held breath before the vows. A grandmother laughing at something nobody else heard. The quiet minute after everyone has gone home. We photograph the parts of a day people forget to plan for, because those are the ones you will want back in twenty years.",
+      "stats": [
+        {
+          "value": "12+",
+          "label": "Years behind the lens"
+        },
+        {
+          "value": "480+",
+          "label": "Stories photographed"
+        },
+        {
+          "value": "26",
+          "label": "Cities travelled to"
+        }
+      ]
+    },
+    "featured": {
+      "eyebrow": "What we photograph",
+      "title": "Featured collections",
+      "text": "A selection of the work we are asked for most often."
+    },
+    "services": {
+      "eyebrow": "Services",
+      "title": "Every kind of story",
+      "text": "Browse the full range of photography we offer."
+    },
+    "selectedWork": {
+      "eyebrow": "Selected work",
+      "title": "Recent frames",
+      "text": "A handful of photographs from the last few seasons.",
+      "limit": 12
+    }
+  },
+  "about": {
+    "eyebrow": "About us",
+    "title": "Photography that remembers for you",
+    "portrait": "images/site/photographer.webp",
+    "portraitAlt": "One of our photographers at work",
+    "story": [
+      "Aperture & Light began in 2013 with one second-hand camera and a stubborn belief that the best photograph in the room is almost never the one everybody is posing for.",
+      "Today we are a small team of four — two photographers, a second shooter and an editor who is far too particular about skin tones. We keep the team small on purpose. It means the person you meet at the first conversation is the person holding the camera on the day.",
+      "We work quietly. You will barely notice us moving through your celebration, and that is exactly the point: the moment we start directing the day is the moment it stops being yours."
+    ],
+    "philosophy": {
+      "title": "Our philosophy",
+      "text": "Document first, direct second. We will guide you into good light and then get out of the way. What comes back is a set of photographs that look like the day actually felt — not like a catalogue."
+    },
+    "experience": [
+      {
+        "value": "2013",
+        "label": "Studio founded"
+      },
+      {
+        "value": "4",
+        "label": "People on the team"
+      },
+      {
+        "value": "48h",
+        "label": "Preview turnaround"
+      },
+      {
+        "value": "100%",
+        "label": "High-resolution delivery"
+      }
+    ]
+  },
+  "whyChooseUs": {
+    "eyebrow": "Why choose us",
+    "title": "What you can expect",
+    "items": [
+      {
+        "icon": "bi-book",
+        "title": "Natural storytelling",
+        "text": "Unposed, observed photography. We follow the day rather than interrupt it."
+      },
+      {
+        "icon": "bi-sliders",
+        "title": "Professional editing",
+        "text": "Every delivered frame is hand-graded. Consistent colour, honest skin tones, no filters."
+      },
+      {
+        "icon": "bi-camera",
+        "title": "Premium equipment",
+        "text": "Full-frame bodies, fast prime lenses and a full backup kit at every single shoot."
+      },
+      {
+        "icon": "bi-people",
+        "title": "A personal experience",
+        "text": "One point of contact from the first call to the final delivery. No handovers."
+      },
+      {
+        "icon": "bi-image",
+        "title": "High-resolution delivery",
+        "text": "Print-ready files with a personal licence, delivered through a private online gallery."
+      },
+      {
+        "icon": "bi-archive",
+        "title": "Preserved forever",
+        "text": "Your gallery stays online for twelve months and your files are archived in triplicate."
+      }
+    ]
+  },
+  "process": {
+    "eyebrow": "How it works",
+    "title": "Our process",
+    "text": "Five unhurried steps from the first message to the photographs on your wall.",
+    "steps": [
+      {
+        "title": "Let's talk",
+        "text": "A relaxed call or coffee. You tell us about the day, we tell you honestly whether we are the right fit."
+      },
+      {
+        "title": "Plan your shoot",
+        "text": "We build a simple timeline together — light, locations, the people who must not be missed."
+      },
+      {
+        "title": "Capture the moments",
+        "text": "We arrive early, work quietly and stay until the last song. You do nothing but be present."
+      },
+      {
+        "title": "Editing & storytelling",
+        "text": "We cull, sequence and hand-grade every frame so the set reads like a story, not a folder."
+      },
+      {
+        "title": "Your memories delivered",
+        "text": "A private online gallery, high-resolution downloads and, if you like, a printed album."
+      }
+    ]
+  },
+  "testimonials": {
+    "eyebrow": "Kind words",
+    "title": "What our clients say",
+    "items": [
+      {
+        "name": "Rahul & Priya",
+        "context": "Wedding · Surat",
+        "rating": 5,
+        "text": "The photographs were absolutely beautiful. My mother cried at the third frame. They caught things none of us noticed on the day itself."
+      },
+      {
+        "name": "Kabir & Sana",
+        "context": "Pre-Wedding · Udaipur",
+        "rating": 5,
+        "text": "We are both painfully awkward in front of a camera and somehow none of that shows. They made a nervous afternoon feel like a walk with friends."
+      },
+      {
+        "name": "The Mehta Family",
+        "context": "Newborn · Ahmedabad",
+        "rating": 5,
+        "text": "Patient beyond belief with a baby who refused to sleep. Warm, calm and completely unhurried. The photographs are on every wall in the house."
+      },
+      {
+        "name": "Aarav & Riya",
+        "context": "Wedding · Ahmedabad",
+        "rating": 5,
+        "text": "Two full days, four hundred photographs, and not one of them looks staged. Worth every rupee and then some."
+      },
+      {
+        "name": "Nirvana Textiles",
+        "context": "Corporate · Surat",
+        "rating": 5,
+        "text": "Professional, quick and genuinely creative. Our team headshots finally look like human beings instead of passport photographs."
+      }
+    ]
+  },
+  "instagram": {
+    "eyebrow": "Follow our stories",
+    "handle": "@apertureandlight",
+    "url": "https://instagram.com/",
+    "text": "Work in progress, behind the scenes and frames that never made the gallery.",
+    "images": [
+      {
+        "src": "images/site/instagram/01.webp",
+        "alt": "Bride wedding — black&white, ceremony"
+      },
+      {
+        "src": "images/site/instagram/02.webp",
+        "alt": "Couple man — bokeh, clouds"
+      },
+      {
+        "src": "images/site/instagram/03.webp",
+        "alt": "Portrait girl — beauty, closeup"
+      },
+      {
+        "src": "images/site/instagram/04.webp",
+        "alt": "Baby clothes — arrival, care"
+      },
+      {
+        "src": "images/site/instagram/05.webp",
+        "alt": "Cake birthday — bakeshop, blur"
+      },
+      {
+        "src": "images/site/instagram/06.webp",
+        "alt": "Stage concert — equipment, microphone"
+      },
+      {
+        "src": "images/site/instagram/07.webp",
+        "alt": "Pregnant woman — belly, dress"
+      },
+      {
+        "src": "images/site/instagram/08.webp",
+        "alt": "Couple kissing — clouds, dusk"
+      }
+    ]
+  },
+  "contact": {
+    "eyebrow": "Book your shoot",
+    "title": "Let's make something you will keep",
+    "text": "Tell us the date, the place and a little about the day. We reply to every enquiry within one working day.",
+    "note": "Dates for the winter wedding season book roughly nine months ahead — do get in touch early."
+  },
+  "categories": [
+    {
+      "id": "wedding",
+      "name": "Wedding Photography",
+      "shortName": "Wedding",
+      "slug": "wedding",
+      "tagline": "Timeless celebrations",
+      "description": "Beautifully capturing every emotion of your special day, from the first nervous glance to the last song of the night.",
+      "coverImage": "images/wedding/cover.webp",
+      "featured": true,
+      "sortOrder": 1,
+      "albums": [
+        {
+          "id": "wedding-rahul-priya",
+          "title": "Rahul & Priya",
+          "subtitle": "A traditional winter wedding at home",
+          "date": "2026-02-14",
+          "location": "Surat, Gujarat",
+          "coverImage": "images/wedding/rahul-priya/cover.webp",
+          "featured": true,
+          "images": [
+            {
+              "src": "images/wedding/rahul-priya/01.webp",
+              "thumbnail": "images/wedding/rahul-priya/thumbs/01.webp",
+              "alt": "The bride and groom's shoes side by side on a wooden floor",
+              "orientation": "portrait"
+            },
+            {
+              "src": "images/wedding/rahul-priya/02.webp",
+              "thumbnail": "images/wedding/rahul-priya/thumbs/02.webp",
+              "alt": "Lace and button detail on the back of a wedding dress",
+              "orientation": "landscape"
+            },
+            {
+              "src": "images/wedding/rahul-priya/03.webp",
+              "thumbnail": "images/wedding/rahul-priya/thumbs/03.webp",
+              "alt": "Balloons released into a bright blue sky after the ceremony",
+              "orientation": "square"
+            },
+            {
+              "src": "images/wedding/rahul-priya/04.webp",
+              "thumbnail": "images/wedding/rahul-priya/thumbs/04.webp",
+              "alt": "Pinning a boutonniere to the groom's suit jacket",
+              "orientation": "landscape"
+            },
+            {
+              "src": "images/wedding/rahul-priya/05.webp",
+              "thumbnail": "images/wedding/rahul-priya/thumbs/05.webp",
+              "alt": "The couple sitting together by a lake at sunset",
+              "orientation": "portrait"
+            },
+            {
+              "src": "images/wedding/rahul-priya/06.webp",
+              "thumbnail": "images/wedding/rahul-priya/thumbs/06.webp",
+              "alt": "The bride in a strapless gown with a jewelled necklace",
+              "orientation": "landscape"
+            },
+            {
+              "src": "images/wedding/rahul-priya/07.webp",
+              "thumbnail": "images/wedding/rahul-priya/thumbs/07.webp",
+              "alt": "Bride and groom holding hands, their shadow on the grass",
+              "orientation": "portrait"
+            },
+            {
+              "src": "images/wedding/rahul-priya/08.webp",
+              "thumbnail": "images/wedding/rahul-priya/thumbs/08.webp",
+              "alt": "Groomsmen raising bottles together under palm trees",
+              "orientation": "landscape"
+            }
+          ]
+        },
+        {
+          "id": "wedding-aarav-riya",
+          "title": "Aarav & Riya",
+          "subtitle": "Two days of colour and noise",
+          "date": "2025-12-06",
+          "location": "Ahmedabad, Gujarat",
+          "coverImage": "images/wedding/aarav-riya/cover.webp",
+          "featured": true,
+          "images": [
+            {
+              "src": "images/wedding/aarav-riya/01.webp",
+              "thumbnail": "images/wedding/aarav-riya/thumbs/01.webp",
+              "alt": "The groom sliding the ring onto the bride's finger",
+              "orientation": "landscape"
+            },
+            {
+              "src": "images/wedding/aarav-riya/02.webp",
+              "thumbnail": "images/wedding/aarav-riya/thumbs/02.webp",
+              "alt": "Two wedding rings resting on deep blue fabric",
+              "orientation": "portrait"
+            },
+            {
+              "src": "images/wedding/aarav-riya/03.webp",
+              "thumbnail": "images/wedding/aarav-riya/thumbs/03.webp",
+              "alt": "A pair of rings on a pale wooden surface",
+              "orientation": "landscape"
+            },
+            {
+              "src": "images/wedding/aarav-riya/04.webp",
+              "thumbnail": "images/wedding/aarav-riya/thumbs/04.webp",
+              "alt": "Gold wedding bands resting on an open book",
+              "orientation": "square"
+            },
+            {
+              "src": "images/wedding/aarav-riya/05.webp",
+              "thumbnail": "images/wedding/aarav-riya/thumbs/05.webp",
+              "alt": "A hand-lettered place card on a set dinner table",
+              "orientation": "portrait"
+            },
+            {
+              "src": "images/wedding/aarav-riya/06.webp",
+              "thumbnail": "images/wedding/aarav-riya/thumbs/06.webp",
+              "alt": "The couple at the altar during the ceremony",
+              "orientation": "landscape"
+            }
+          ]
+        },
+        {
+          "id": "wedding-meet-aisha",
+          "title": "Meet & Aisha",
+          "subtitle": "A lakeside evening",
+          "date": "2025-11-22",
+          "location": "Udaipur, Rajasthan",
+          "coverImage": "images/wedding/meet-aisha/cover.webp",
+          "images": [
+            {
+              "src": "images/wedding/meet-aisha/01.webp",
+              "thumbnail": "images/wedding/meet-aisha/thumbs/01.webp",
+              "alt": "Table setting detail with the bride's place card",
+              "orientation": "landscape"
+            },
+            {
+              "src": "images/wedding/meet-aisha/02.webp",
+              "thumbnail": "images/wedding/meet-aisha/thumbs/02.webp",
+              "alt": "The couple in formal dress raising champagne glasses",
+              "orientation": "portrait"
+            },
+            {
+              "src": "images/wedding/meet-aisha/03.webp",
+              "thumbnail": "images/wedding/meet-aisha/thumbs/03.webp",
+              "alt": "Design sketches for the wedding dress",
+              "orientation": "square"
+            },
+            {
+              "src": "images/wedding/meet-aisha/04.webp",
+              "thumbnail": "images/wedding/meet-aisha/thumbs/04.webp",
+              "alt": "The couple standing together beneath a large tree",
+              "orientation": "landscape"
+            },
+            {
+              "src": "images/wedding/meet-aisha/05.webp",
+              "thumbnail": "images/wedding/meet-aisha/thumbs/05.webp",
+              "alt": "Hands and rings resting on the bridal bouquet",
+              "orientation": "portrait"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pre-wedding",
+      "name": "Pre-Wedding Photography",
+      "shortName": "Pre-Wedding",
+      "slug": "pre-wedding",
+      "tagline": "Before the big day",
+      "description": "Creative, unhurried pre-wedding shoots in places that mean something to the two of you.",
+      "coverImage": "images/pre-wedding/cover.webp",
+      "featured": true,
+      "sortOrder": 2,
+      "albums": [
+        {
+          "id": "pre-wedding-kabir-sana",
+          "title": "Kabir & Sana",
+          "subtitle": "An afternoon in the old city",
+          "date": "2026-01-18",
+          "location": "Udaipur, Rajasthan",
+          "coverImage": "images/pre-wedding/kabir-sana/cover.webp",
+          "featured": true,
+          "images": [
+            {
+              "src": "images/pre-wedding/kabir-sana/01.webp",
+              "thumbnail": "images/pre-wedding/kabir-sana/thumbs/01.webp",
+              "alt": "A quiet waterfront promenade lit up at night",
+              "orientation": "portrait"
+            },
+            {
+              "src": "images/pre-wedding/kabir-sana/02.webp",
+              "thumbnail": "images/pre-wedding/kabir-sana/thumbs/02.webp",
+              "alt": "Sunset over the beach with two distant figures at the shoreline",
+              "orientation": "landscape"
+            },
+            {
+              "src": "images/pre-wedding/kabir-sana/03.webp",
+              "thumbnail": "images/pre-wedding/kabir-sana/thumbs/03.webp",
+              "alt": "The couple silhouetted against the setting sun as they kiss",
+              "orientation": "square"
+            },
+            {
+              "src": "images/pre-wedding/kabir-sana/04.webp",
+              "thumbnail": "images/pre-wedding/kabir-sana/thumbs/04.webp",
+              "alt": "Silhouettes holding hands under a wide sunset sky",
+              "orientation": "portrait"
+            },
+            {
+              "src": "images/pre-wedding/kabir-sana/05.webp",
+              "thumbnail": "images/pre-wedding/kabir-sana/thumbs/05.webp",
+              "alt": "The couple embracing with sunlight flaring over the water",
+              "orientation": "landscape"
+            },
+            {
+              "src": "images/pre-wedding/kabir-sana/06.webp",
+              "thumbnail": "images/pre-wedding/kabir-sana/thumbs/06.webp",
+              "alt": "An empty swing standing in still water at dusk",
+              "orientation": "portrait"
+            }
+          ]
+        },
+        {
+          "id": "pre-wedding-dev-nisha",
+          "title": "Dev & Nisha",
+          "subtitle": "Salt flats at first light",
+          "date": "2025-10-30",
+          "location": "Rann of Kutch, Gujarat",
+          "coverImage": "images/pre-wedding/dev-nisha/cover.webp",
+          "images": [
+            {
+              "src": "images/pre-wedding/dev-nisha/01.webp",
+              "thumbnail": "images/pre-wedding/dev-nisha/thumbs/01.webp",
+              "alt": "Two small figures under an enormous open sky",
+              "orientation": "landscape"
+            },
+            {
+              "src": "images/pre-wedding/dev-nisha/02.webp",
+              "thumbnail": "images/pre-wedding/dev-nisha/thumbs/02.webp",
+              "alt": "Cyclists reaching for each other's hands at sunset",
+              "orientation": "portrait"
+            },
+            {
+              "src": "images/pre-wedding/dev-nisha/03.webp",
+              "thumbnail": "images/pre-wedding/dev-nisha/thumbs/03.webp",
+              "alt": "The couple silhouetted on a ridge above the clouds",
+              "orientation": "landscape"
+            },
+            {
+              "src": "images/pre-wedding/dev-nisha/04.webp",
+              "thumbnail": "images/pre-wedding/dev-nisha/thumbs/04.webp",
+              "alt": "Foreheads together, backlit by the sun over the sea",
+              "orientation": "square"
+            },
+            {
+              "src": "images/pre-wedding/dev-nisha/05.webp",
+              "thumbnail": "images/pre-wedding/dev-nisha/thumbs/05.webp",
+              "alt": "The couple silhouetted against the last light by the water",
+              "orientation": "landscape"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "engagement",
+      "name": "Engagement Photography",
+      "shortName": "Engagement",
+      "slug": "engagement",
+      "tagline": "The yes, remembered",
+      "description": "Beautiful engagement moments captured forever — the ring, the reaction and everyone who came to watch.",
+      "coverImage": "images/engagement/cover.webp",
+      "featured": true,
+      "sortOrder": 3,
+      "albums": [
+        {
+          "id": "engagement-yash-tanvi",
+          "title": "Yash & Tanvi",
+          "subtitle": "A garden ceremony at home",
+          "date": "2026-03-08",
+          "location": "Vadodara, Gujarat",
+          "coverImage": "images/engagement/yash-tanvi/cover.webp",
+          "featured": true,
+          "images": [
+            {
+              "src": "images/engagement/yash-tanvi/01.webp",
+              "thumbnail": "images/engagement/yash-tanvi/thumbs/01.webp",
+              "alt": "The couple embracing, the new ring just visible",
+              "orientation": "landscape"
+            },
+            {
+              "src": "images/engagement/yash-tanvi/02.webp",
+              "thumbnail": "images/engagement/yash-tanvi/thumbs/02.webp",
+              "alt": "A black and white frame of the couple kissing",
+              "orientation": "square"
+            },
+            {
+              "src": "images/engagement/yash-tanvi/03.webp",
+              "thumbnail": "images/engagement/yash-tanvi/thumbs/03.webp",
+              "alt": "Holding hands by the water with city lights behind",
+              "orientation": "landscape"
+            },
+            {
+              "src": "images/engagement/yash-tanvi/04.webp",
+              "thumbnail": "images/engagement/yash-tanvi/thumbs/04.webp",
+              "alt": "Her hand, and the engagement ring, resting on his arm",
+              "orientation": "portrait"
+            },
+            {
+              "src": "images/engagement/yash-tanvi/05.webp",
+              "thumbnail": "images/engagement/yash-tanvi/thumbs/05.webp",
+              "alt": "Close study of the ring in cool evening light",
+              "orientation": "landscape"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "couple",
+      "name": "Couple Photography",
+      "shortName": "Couple",
+      "slug": "couple",
+      "tagline": "Just the two of you",
+      "description": "Relaxed couple sessions for anniversaries, or for no particular reason at all.",
+      "coverImage": "images/couple/cover.webp",
+      "sortOrder": 4,
+      "albums": [
+        {
+          "id": "couple-ten-years",
+          "title": "Ten Years",
+          "subtitle": "An anniversary walk",
+          "date": "2025-09-12",
+          "location": "Surat, Gujarat",
+          "coverImage": "images/couple/ten-years/cover.webp",
+          "images": [
+            {
+              "src": "images/couple/ten-years/01.webp",
+              "thumbnail": "images/couple/ten-years/thumbs/01.webp",
+              "alt": "The couple embracing in a golden evening field",
+              "orientation": "portrait"
+            },
+            {
+              "src": "images/couple/ten-years/02.webp",
+              "thumbnail": "images/couple/ten-years/thumbs/02.webp",
+              "alt": "The two of them standing close together",
+              "orientation": "landscape"
+            },
+            {
+              "src": "images/couple/ten-years/03.webp",
+              "thumbnail": "images/couple/ten-years/thumbs/03.webp",
+              "alt": "Black and white: coffee cups and quiet conversation",
+              "orientation": "square"
+            },
+            {
+              "src": "images/couple/ten-years/04.webp",
+              "thumbnail": "images/couple/ten-years/thumbs/04.webp",
+              "alt": "Silhouettes on wet ground reflecting the night lights",
+              "orientation": "landscape"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maternity",
+      "name": "Maternity Photography",
+      "shortName": "Maternity",
+      "slug": "maternity",
+      "tagline": "The waiting months",
+      "description": "Soft, quiet maternity portraits made at home or in open light, at whatever pace suits you.",
+      "coverImage": "images/maternity/cover.webp",
+      "featured": true,
+      "sortOrder": 5,
+      "albums": [
+        {
+          "id": "maternity-the-waiting-room",
+          "title": "The Waiting Room",
+          "subtitle": "Thirty-four weeks",
+          "date": "2026-01-05",
+          "location": "At home, Surat",
+          "coverImage": "images/maternity/the-waiting-room/cover.webp",
+          "featured": true,
+          "images": [
+            {
+              "src": "images/maternity/the-waiting-room/01.webp",
+              "thumbnail": "images/maternity/the-waiting-room/thumbs/01.webp",
+              "alt": "Black and white study of the bump, holding the scan photograph",
+              "orientation": "portrait"
+            },
+            {
+              "src": "images/maternity/the-waiting-room/02.webp",
+              "thumbnail": "images/maternity/the-waiting-room/thumbs/02.webp",
+              "alt": "Expectant mother in a knitted sweater in soft side light",
+              "orientation": "square"
+            },
+            {
+              "src": "images/maternity/the-waiting-room/03.webp",
+              "thumbnail": "images/maternity/the-waiting-room/thumbs/03.webp",
+              "alt": "Two expectant mothers stretching together",
+              "orientation": "landscape"
+            },
+            {
+              "src": "images/maternity/the-waiting-room/04.webp",
+              "thumbnail": "images/maternity/the-waiting-room/thumbs/04.webp",
+              "alt": "Hands forming a heart shape on the bump",
+              "orientation": "square"
+            },
+            {
+              "src": "images/maternity/the-waiting-room/05.webp",
+              "thumbnail": "images/maternity/the-waiting-room/thumbs/05.webp",
+              "alt": "Hands resting on a striped sweater over the bump",
+              "orientation": "portrait"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "newborn",
+      "name": "Newborn Photography",
+      "shortName": "Newborn",
+      "slug": "newborn",
+      "tagline": "The first fortnight",
+      "description": "Gentle newborn sessions at home, on the baby's schedule rather than ours.",
+      "coverImage": "images/newborn/cover.webp",
+      "sortOrder": 6,
+      "albums": [
+        {
+          "id": "newborn-little-vihaan",
+          "title": "Little Vihaan",
+          "subtitle": "Nine days old",
+          "date": "2026-02-02",
+          "location": "At home, Ahmedabad",
+          "coverImage": "images/newborn/little-vihaan/cover.webp",
+          "images": [
+            {
+              "src": "images/newborn/little-vihaan/01.webp",
+              "thumbnail": "images/newborn/little-vihaan/thumbs/01.webp",
+              "alt": "Newborn feet wrapped in a pale blue blanket",
+              "orientation": "landscape"
+            },
+            {
+              "src": "images/newborn/little-vihaan/02.webp",
+              "thumbnail": "images/newborn/little-vihaan/thumbs/02.webp",
+              "alt": "The newborn asleep in a striped hat on a grey blanket",
+              "orientation": "square"
+            },
+            {
+              "src": "images/newborn/little-vihaan/03.webp",
+              "thumbnail": "images/newborn/little-vihaan/thumbs/03.webp",
+              "alt": "The baby sleeping peacefully on a soft blanket",
+              "orientation": "portrait"
+            },
+            {
+              "src": "images/newborn/little-vihaan/04.webp",
+              "thumbnail": "images/newborn/little-vihaan/thumbs/04.webp",
+              "alt": "Close-up of a tiny newborn foot",
+              "orientation": "landscape"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "birthday",
+      "name": "Birthday Photography",
+      "shortName": "Birthday",
+      "slug": "birthday",
+      "tagline": "Cake, chaos and confetti",
+      "description": "First birthdays, sixtieths and everything between — photographed as they actually happen.",
+      "coverImage": "images/birthday/cover.webp",
+      "sortOrder": 7,
+      "albums": [
+        {
+          "id": "birthday-aarohi-turns-one",
+          "title": "Aarohi Turns One",
+          "subtitle": "A garden party and a great deal of cake",
+          "date": "2025-11-09",
+          "location": "Surat, Gujarat",
+          "coverImage": "images/birthday/aarohi-turns-one/cover.webp",
+          "images": [
+            {
+              "src": "images/birthday/aarohi-turns-one/01.webp",
+              "thumbnail": "images/birthday/aarohi-turns-one/thumbs/01.webp",
+              "alt": "A single lit candle on the cake, lights blurred behind",
+              "orientation": "landscape"
+            },
+            {
+              "src": "images/birthday/aarohi-turns-one/02.webp",
+              "thumbnail": "images/birthday/aarohi-turns-one/thumbs/02.webp",
+              "alt": "Hands holding out a wrapped gift box",
+              "orientation": "square"
+            },
+            {
+              "src": "images/birthday/aarohi-turns-one/03.webp",
+              "thumbnail": "images/birthday/aarohi-turns-one/thumbs/03.webp",
+              "alt": "Confetti falling against a pale blue background",
+              "orientation": "portrait"
+            },
+            {
+              "src": "images/birthday/aarohi-turns-one/04.webp",
+              "thumbnail": "images/birthday/aarohi-turns-one/thumbs/04.webp",
+              "alt": "A pink frosted cupcake ready for the birthday",
+              "orientation": "landscape"
+            },
+            {
+              "src": "images/birthday/aarohi-turns-one/05.webp",
+              "thumbnail": "images/birthday/aarohi-turns-one/thumbs/05.webp",
+              "alt": "Lit candles on a sprinkle-covered birthday cake",
+              "orientation": "square"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "events",
+      "name": "Event Photography",
+      "shortName": "Events",
+      "slug": "events",
+      "tagline": "Nights worth keeping",
+      "description": "Sangeets, receptions, launches and festivals — full coverage with a quick preview turnaround.",
+      "coverImage": "images/events/cover.webp",
+      "sortOrder": 8,
+      "albums": [
+        {
+          "id": "events-sangeet-nights",
+          "title": "Sangeet Nights",
+          "subtitle": "Three hundred guests and a live band",
+          "date": "2025-12-05",
+          "location": "Ahmedabad, Gujarat",
+          "coverImage": "images/events/sangeet-nights/cover.webp",
+          "images": [
+            {
+              "src": "images/events/sangeet-nights/01.webp",
+              "thumbnail": "images/events/sangeet-nights/thumbs/01.webp",
+              "alt": "A hand raised in the crowd under warm stage light",
+              "orientation": "landscape"
+            },
+            {
+              "src": "images/events/sangeet-nights/02.webp",
+              "thumbnail": "images/events/sangeet-nights/thumbs/02.webp",
+              "alt": "The crowd silhouetted against golden stage lighting",
+              "orientation": "landscape"
+            },
+            {
+              "src": "images/events/sangeet-nights/03.webp",
+              "thumbnail": "images/events/sangeet-nights/thumbs/03.webp",
+              "alt": "The band performing under overhead lights",
+              "orientation": "portrait"
+            },
+            {
+              "src": "images/events/sangeet-nights/04.webp",
+              "thumbnail": "images/events/sangeet-nights/thumbs/04.webp",
+              "alt": "A performer on stage bathed in purple light",
+              "orientation": "square"
+            },
+            {
+              "src": "images/events/sangeet-nights/05.webp",
+              "thumbnail": "images/events/sangeet-nights/thumbs/05.webp",
+              "alt": "The audience lit by blue stage lights",
+              "orientation": "landscape"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "portrait",
+      "name": "Portrait Photography",
+      "shortName": "Portrait",
+      "slug": "portrait",
+      "tagline": "Faces, honestly",
+      "description": "Individual and family portraits made in natural light, without a shred of stiffness.",
+      "coverImage": "images/portrait/cover.webp",
+      "featured": true,
+      "sortOrder": 9,
+      "albums": [
+        {
+          "id": "portrait-faces-of-the-old-city",
+          "title": "Faces of the Old City",
+          "subtitle": "A personal series",
+          "date": "2025-08-19",
+          "location": "Surat, Gujarat",
+          "coverImage": "images/portrait/faces-of-the-old-city/cover.webp",
+          "featured": true,
+          "images": [
+            {
+              "src": "images/portrait/faces-of-the-old-city/01.webp",
+              "thumbnail": "images/portrait/faces-of-the-old-city/thumbs/01.webp",
+              "alt": "A young woman photographed against an ivy-covered wall",
+              "orientation": "portrait"
+            },
+            {
+              "src": "images/portrait/faces-of-the-old-city/02.webp",
+              "thumbnail": "images/portrait/faces-of-the-old-city/thumbs/02.webp",
+              "alt": "Black and white portrait of an older man with a full beard",
+              "orientation": "square"
+            },
+            {
+              "src": "images/portrait/faces-of-the-old-city/03.webp",
+              "thumbnail": "images/portrait/faces-of-the-old-city/thumbs/03.webp",
+              "alt": "Portrait of a young woman wearing glasses",
+              "orientation": "landscape"
+            },
+            {
+              "src": "images/portrait/faces-of-the-old-city/04.webp",
+              "thumbnail": "images/portrait/faces-of-the-old-city/thumbs/04.webp",
+              "alt": "A boy looking directly at the camera against a dark background",
+              "orientation": "portrait"
+            },
+            {
+              "src": "images/portrait/faces-of-the-old-city/05.webp",
+              "thumbnail": "images/portrait/faces-of-the-old-city/thumbs/05.webp",
+              "alt": "A family lying on the grass together with their dog",
+              "orientation": "landscape"
+            },
+            {
+              "src": "images/portrait/faces-of-the-old-city/06.webp",
+              "thumbnail": "images/portrait/faces-of-the-old-city/thumbs/06.webp",
+              "alt": "Portrait of a man in uniform against a dark background",
+              "orientation": "portrait"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "corporate",
+      "name": "Corporate Photography",
+      "shortName": "Corporate",
+      "slug": "corporate",
+      "tagline": "Business, but human",
+      "description": "Headshots, workplace stories and conference coverage. New work from this season is being edited now.",
+      "coverImage": "images/corporate/cover.webp",
+      "sortOrder": 10,
+      "albums": []
+    }
+  ]
+}

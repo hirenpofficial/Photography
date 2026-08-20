@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Photography Category — Aperture &amp; Light</title>
+  <meta name="description" content="Browse a single photography collection: its albums, its stories and every photograph in it.">
+  <meta name="theme-color" content="#faf9f7">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Aperture &amp; Light">
+  <meta property="og:title" content="Photography Category — Aperture &amp; Light">
+  <meta property="og:description" content="Browse a single photography collection and every album inside it.">
+  <meta property="og:image" content="images/site/og-default.svg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="favicon.ico" sizes="32x32">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header"></header>
+
+  <main class="site-main" id="main">
+    <noscript>
+      <div class="shell section">
+        <h1 class="display-md">Photography collections</h1>
+        <p class="lede">This page is loaded from a live catalogue and needs JavaScript enabled.</p>
+      </div>
+    </noscript>
+
+    <!--
+      One page for every category. The slug arrives in the query string:
+          category.html?category=wedding
+      There are deliberately no per-category HTML files.
+    -->
+    <section class="page-hero" id="category-hero" aria-label="Category introduction"></section>
+
+    <section class="section" aria-label="Albums">
+      <div class="shell">
+        <div id="category-albums-head"></div>
+        <div id="category-albums"></div>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="category-photos" aria-label="All photographs in this category">
+      <div class="shell">
+        <div id="category-photos-head"></div>
+        <div id="category-photos-grid"></div>
+      </div>
+    </section>
+
+    <section class="section-tight" id="category-nav" aria-label="Category navigation"></section>
+  </main>
+
+  <footer class="site-footer"></footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous" defer></script>
+  <script type="module" src="js/category.js"></script>
+</body>
+</html>
