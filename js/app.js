@@ -148,33 +148,8 @@ function renderServices(data, copy = {}) {
   const categories = getCategories(data);
   if (!categories.length) { section.remove(); return; }
 
-  /* Desktop-only flourish: the category's cover photograph follows the cursor
-     down the index. It is created once and simply moved. */
-  const preview = el("div", { className: "service-preview", "aria-hidden": "true" });
-  const previewImage = createImage({ src: categories[0].coverImage, alt: "", cover: true });
-  preview.append(previewImage);
-  document.body.append(preview);
-
-  let pointerBound = false;
-  const movePreview = (event) => {
-    preview.style.transform = `translate(${event.clientX}px, ${event.clientY}px) translate(-50%, -50%) scale(1)`;
-  };
-
-  const onPreview = (category, event) => {
-    if (prefersReducedMotion() || window.matchMedia("(hover: none)").matches) return;
-    if (!category) {
-      preview.classList.remove("is-visible");
-      if (pointerBound) { window.removeEventListener("pointermove", movePreview); pointerBound = false; }
-      return;
-    }
-    previewImage.src = category.coverImage;
-    preview.classList.add("is-visible");
-    if (event) movePreview(event);
-    if (!pointerBound) { window.addEventListener("pointermove", movePreview, { passive: true }); pointerBound = true; }
-  };
-
   const index = el("div", { className: "service-index" });
-  categories.forEach((category, position) => index.append(renderServiceRow(category, position, onPreview)));
+  categories.forEach((category, position) => index.append(renderServiceRow(category, position)));
 
   mount(section, el("div", { className: "shell" }, [
     sectionHead({ eyebrow: copy.eyebrow, title: copy.title, text: copy.text }),

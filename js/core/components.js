@@ -61,7 +61,7 @@ export function renderCategoryCard(category, index = 0) {
   return card;
 }
 
-export function renderServiceRow(category, index, onPreview) {
+export function renderServiceRow(category, index) {
   const row = el("a", {
     className: "service-row",
     href: categoryUrl(category),
@@ -75,13 +75,6 @@ export function renderServiceRow(category, index, onPreview) {
     }),
     category.description ? el("p", { className: "service-text", text: category.description }) : null,
   ]);
-
-  if (typeof onPreview === "function") {
-    row.addEventListener("pointerenter", (event) => onPreview(category, event));
-    row.addEventListener("pointerleave", () => onPreview(null));
-    row.addEventListener("focus", (event) => onPreview(category, event));
-    row.addEventListener("blur", () => onPreview(null));
-  }
 
   return row;
 }
