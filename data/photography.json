@@ -335,6 +335,11 @@
               "orientation": "landscape"
             },
             {
+              "video": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+              "alt": "Rahul & Priya — wedding highlight film",
+              "orientation": "landscape"
+            },
+            {
               "src": "images/wedding/rahul-priya/03.webp",
               "thumbnail": "images/wedding/rahul-priya/thumbs/03.webp",
               "alt": "Balloons released into a bright blue sky after the ceremony",
@@ -859,6 +864,11 @@
               "src": "images/events/sangeet-nights/05.webp",
               "thumbnail": "images/events/sangeet-nights/thumbs/05.webp",
               "alt": "The audience lit by blue stage lights",
+              "orientation": "landscape"
+            },
+            {
+              "video": "https://vimeo.com/1084537",
+              "alt": "Sangeet Nights — the full film",
               "orientation": "landscape"
             }
           ]

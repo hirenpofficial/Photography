@@ -19,6 +19,7 @@ import {
   stateBlock,
   emptyCategoryBlock,
   toLightboxItem,
+  mediaCountLabel,
 } from "./core/components.js";
 
 const gridHost = document.getElementById("gallery-grid");
@@ -59,8 +60,8 @@ function render(data) {
     if (resultLine) {
       mount(resultLine, [
         el("span", { text: photos.length
-          ? `${countLabel(photos.length, "photograph", "photographs")} · ${countLabel(albums.length, "album", "albums")}`
-          : "No photographs yet" }),
+          ? `${mediaCountLabel(photos)} · ${countLabel(albums.length, "album", "albums")}`
+          : "Nothing published yet" }),
         el("span", { text: category ? category.name : "All photography" }),
       ]);
     }

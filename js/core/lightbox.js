@@ -24,7 +24,11 @@ export function initializeLightbox() {
   const image = el("img", { alt: "", decoding: "async" });
   const caption = el("p", { className: "lightbox-caption" });
 
-  const stage = el("div", { className: "lightbox-stage" }, [prevButton, image, spinner, nextButton]);
+  /* Videos are played in an iframe that is created on open and destroyed on
+     close or page. Leaving it in the DOM keeps YouTube playing — and audible —
+     behind a closed viewer. */
+  const videoWrap = el("div", { className: "lightbox-video", hidden: true });
+  const stage = el("div", { className: "lightbox-stage" }, [prevButton, image, videoWrap, spinner, nextButton]);
   const root = el(
     "div",
     { className: "lightbox", role: "dialog", "aria-modal": "true", "aria-label": "Photograph viewer" },
@@ -37,15 +41,38 @@ export function initializeLightbox() {
   let current = 0;
   let lastFocused = null;
 
+  function clearVideo() {
+    videoWrap.hidden = true;
+    videoWrap.replaceChildren();
+  }
+
   function show(index) {
     if (!items.length) return;
     current = (index + items.length) % items.length;
     const item = items[current];
 
-    image.classList.remove("is-ready");
-    spinner.hidden = false;
-    image.src = item.src;
-    image.alt = item.alt || item.caption || "";
+    clearVideo();
+
+    if (item.type === "video" && item.embedUrl) {
+      image.hidden = true;
+      image.removeAttribute("src");
+      spinner.hidden = true;
+      videoWrap.hidden = false;
+      videoWrap.append(el("iframe", {
+        src: item.embedUrl,
+        title: item.alt || item.title || "Video",
+        frameborder: "0",
+        allow: "autoplay; fullscreen; picture-in-picture; encrypted-media",
+        allowfullscreen: true,
+        referrerpolicy: "strict-origin-when-cross-origin",
+      }));
+    } else {
+      image.hidden = false;
+      image.classList.remove("is-ready");
+      spinner.hidden = false;
+      image.src = item.src;
+      image.alt = item.alt || item.caption || "";
+    }
 
     counter.textContent = `${current + 1} / ${items.length}`;
     title.textContent = item.title || "";
@@ -58,8 +85,10 @@ export function initializeLightbox() {
     /* Rule 53: the next frame is already in the browser cache by the time the
        viewer presses the arrow. */
     if (multiple) {
-      preloadImage(items[(current + 1) % items.length].src);
-      preloadImage(items[(current - 1 + items.length) % items.length].src);
+      const next = items[(current + 1) % items.length];
+      const prev = items[(current - 1 + items.length) % items.length];
+      if (next.type !== "video") preloadImage(next.src);
+      if (prev.type !== "video") preloadImage(prev.src);
     }
   }
 
@@ -76,7 +105,9 @@ export function initializeLightbox() {
   });
 
   function open(list, index = 0, trigger = null) {
-    items = (Array.isArray(list) ? list : []).filter((item) => item && item.src);
+    /* A video carries an embedUrl and no local src, so filtering on src alone
+       silently dropped every film from the viewer. */
+    items = (Array.isArray(list) ? list : []).filter((item) => item && (item.src || item.embedUrl));
     if (!items.length) return;
 
     lastFocused = trigger || document.activeElement;
@@ -93,8 +124,9 @@ export function initializeLightbox() {
     root.classList.remove("is-open");
     document.body.classList.remove("is-locked");
     /* Release the file so a long gallery session does not pin every full-size
-       photograph in memory. */
+       photograph in memory, and destroy any iframe so its audio stops. */
     image.removeAttribute("src");
+    clearVideo();
     if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus({ preventScroll: true });
     lastFocused = null;
   }

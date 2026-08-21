@@ -7,6 +7,7 @@
 
 import { el, icon, append, categoryUrl, albumUrl } from "./dom.js";
 import { createImage } from "./media.js";
+import { usePoster } from "./video.js";
 import { countLabel, formatDate } from "./data.js";
 
 export function sectionHead({ eyebrow, title, text, action, level = "h2", split = false, className = "" }) {
@@ -81,6 +82,17 @@ export function renderServiceRow(category, index) {
 
 /* ---------------------------------------------------------------- albums -- */
 
+/* "8 photos" is a lie once one of them is a film. */
+export function mediaCountLabel(items) {
+  const films = items.filter((item) => item.type === "video").length;
+  const photos = items.length - films;
+  const parts = [];
+  if (photos) parts.push(countLabel(photos, "photo", "photos"));
+  if (films) parts.push(countLabel(films, "film", "films"));
+  return parts.join(" · ") || "Coming soon";
+}
+
+
 export function renderAlbumCard(album, options = {}) {
   const category = album.category || options.category;
   const meta = el("div", { className: "album-meta" }, [
@@ -103,7 +115,7 @@ export function renderAlbumCard(album, options = {}) {
         cover: true,
         sizes: "(min-width: 1100px) 33vw, (min-width: 640px) 50vw, 100vw",
       }),
-      el("span", { className: "album-count", text: countLabel(album.images.length, "photo", "photos") }),
+      el("span", { className: "album-count", text: mediaCountLabel(album.images) }),
     ]),
     el("div", { className: "album-body" }, [
       el("h3", { text: album.title }),
@@ -116,27 +128,36 @@ export function renderAlbumCard(album, options = {}) {
 /* ---------------------------------------------------------------- photos -- */
 
 export function renderPhotoCard(photo, position, total, onOpen) {
-  const label = photo.alt || photo.album?.title || "Photograph";
+  const isVideo = photo.type === "video";
+  const poster = createImage({
+    src: photo.thumbnail || photo.src,
+    alt: photo.alt || photo.album?.title || "",
+    orientation: photo.orientation,
+    sizes: "(min-width: 1200px) 25vw, (min-width: 768px) 33vw, 50vw",
+    eager: position < 4,
+  });
+  /* A film's poster is fetched from YouTube/Vimeo when the card nears the
+     viewport, so nothing about it is stored in the catalogue. */
+  if (isVideo && !photo.thumbnail) usePoster(poster, photo);
+  const label = photo.alt || photo.album?.title || (isVideo ? "Video" : "Photograph");
 
   const card = el("button", {
     type: "button",
-    className: "photo-card",
+    className: `photo-card${isVideo ? " is-video" : ""}`,
     "data-reveal": true,
-    "aria-label": `Open photograph ${position + 1} of ${total}: ${label}`,
+    "aria-label": isVideo
+      ? `Play video ${position + 1} of ${total}: ${label}`
+      : `Open photograph ${position + 1} of ${total}: ${label}`,
     onclick: (event) => onOpen(position, event.currentTarget),
   }, [
     /* The grid deliberately loads `thumbnail`; the lightbox loads `src`. */
-    createImage({
-      src: photo.thumbnail || photo.src,
-      alt: label,
-      orientation: photo.orientation,
-      sizes: "(min-width: 1200px) 25vw, (min-width: 768px) 33vw, 50vw",
-      eager: position < 4,
-    }),
+    poster,
+    isVideo ? el("span", { className: "play-badge", "aria-hidden": "true" }, icon("bi-play-fill")) : null,
     el("span", { className: "photo-caption" }, [
       photo.category ? el("span", { className: "kicker", text: photo.category.shortName }) : null,
       photo.album ? el("span", { className: "title", text: photo.album.title }) : null,
-      el("span", { className: "view" }, ["View", icon("bi-arrow-up-right")]),
+      el("span", { className: "view" }, [isVideo ? "Play film" : "View",
+        icon(isVideo ? "bi-play-circle" : "bi-arrow-up-right")]),
     ]),
   ]);
 
@@ -167,8 +188,8 @@ export function renderFilterBar(categories, { activeSlug = "", totalCount = 0, o
 
   bar.append(makeChip("All", "", totalCount));
   categories
-    .filter((category) => category.photoCount > 0)
-    .forEach((category) => bar.append(makeChip(category.shortName, category.slug, category.photoCount)));
+    .filter((category) => category.mediaCount > 0)
+    .forEach((category) => bar.append(makeChip(category.shortName, category.slug, category.mediaCount)));
 
   return bar;
 }
@@ -291,6 +312,8 @@ export function renderInstagramGrid(instagram) {
    `thumbnail`; this is where the full-resolution `src` is handed over. */
 export function toLightboxItem(photo) {
   return {
+    type: photo.type,
+    embedUrl: photo.embedUrl,
     src: photo.src,
     alt: photo.alt,
     title: photo.album ? `${photo.album.title}${photo.category ? ` \u00b7 ${photo.category.shortName}` : ""}` : "",

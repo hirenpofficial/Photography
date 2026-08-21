@@ -64,14 +64,18 @@ function normaliseCategory(category, index) {
     sortOrder: Number.isFinite(category.sortOrder) ? category.sortOrder : null,
     originalIndex: index,
     albums,
-    photoCount: albums.reduce((total, album) => total + album.images.length, 0),
+    photoCount: albums.reduce(
+      (total, album) => total + album.images.filter((item) => item.type !== "video").length, 0),
+    videoCount: albums.reduce(
+      (total, album) => total + album.images.filter((item) => item.type === "video").length, 0),
+    mediaCount: albums.reduce((total, album) => total + album.images.length, 0),
   };
 }
 
 function normaliseAlbum(album, categorySlug, index) {
   const images = (Array.isArray(album.images) ? album.images : [])
     .map(normaliseImage)
-    .filter((image) => image.src);
+    .filter((image) => image.src || image.embedUrl);
 
   return {
     ...album,
@@ -81,7 +85,7 @@ function normaliseAlbum(album, categorySlug, index) {
     date: album.date || "",
     location: album.location || "",
     categorySlug,
-    coverImage: album.coverImage || images[0]?.src || "",
+    coverImage: album.coverImage || images.find((item) => item.src)?.src || images[0]?.thumbnail || "",
     featured: album.featured === true,
     sortOrder: Number.isFinite(album.sortOrder) ? album.sortOrder : null,
     originalIndex: index,
@@ -89,15 +93,68 @@ function normaliseAlbum(album, categorySlug, index) {
   };
 }
 
+/*
+ * Video support.
+ *
+ * A catalogue entry becomes a video when it carries a YouTube or Vimeo link.
+ * Nothing else in the site needs to know: a video flows through the same
+ * albums, grids, filters and lightbox as a photograph.
+ */
+const VIDEO_PATTERNS = [
+  { provider: "youtube", pattern: /(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|v\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/i },
+  { provider: "vimeo", pattern: /vimeo\.com\/(?:video\/|channels\/[^/]+\/|groups\/[^/]+\/videos\/)?(\d{6,})/i },
+];
+
+function parseVideo(url) {
+  const value = String(url || "").trim();
+  if (!value) return null;
+  for (const { provider, pattern } of VIDEO_PATTERNS) {
+    const match = value.match(pattern);
+    if (match) return { provider, videoId: match[1] };
+  }
+  return null;
+}
+
+function embedUrl({ provider, videoId }) {
+  /* youtube-nocookie and Vimeo's dnt=1 keep the viewer out of the ad-tracking
+     graph until they actually press play. */
+  if (provider === "youtube") {
+    return `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
+  }
+  return `https://player.vimeo.com/video/${videoId}?autoplay=1&dnt=1`;
+}
+
 function normaliseImage(image) {
-  /* A bare string is allowed as a shorthand for { src }. Non-developers write
-     that far more often than they write the full object. */
-  if (typeof image === "string") return { src: image, thumbnail: image, alt: "" };
+  /* A bare string is allowed as a shorthand for { src }, and works for a video
+     URL too. Non-developers write that far more often than the full object. */
+  if (typeof image === "string") image = { src: image };
   if (!image || typeof image !== "object") return { src: "", thumbnail: "", alt: "" };
 
   const src = String(image.src || "").trim();
+  const video = parseVideo(image.video || image.youtube || image.vimeo || src);
+
+  if (video) {
+    /* No poster is derived here. Deriving the YouTube URL meant every page view
+       fetched an image from Google before the visitor showed any interest in
+       the film; js/core/video.js resolves the real poster only once the card
+       nears the viewport. An explicit `thumbnail` still wins if one is given. */
+    const thumbnail = String(image.thumbnail || "").trim();
+    return {
+      ...image,
+      type: "video",
+      provider: video.provider,
+      videoId: video.videoId,
+      embedUrl: embedUrl(video),
+      src: "",
+      thumbnail,
+      alt: typeof image.alt === "string" ? image.alt : "",
+      orientation: ["portrait", "landscape", "square"].includes(image.orientation) ? image.orientation : "landscape",
+    };
+  }
+
   return {
     ...image,
+    type: "photo",
     src,
     /* Rule 31: the grid loads `thumbnail`, the lightbox loads `src`. A missing
        thumbnail simply means both are the same file. */

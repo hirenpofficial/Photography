@@ -23,6 +23,7 @@ import {
   stateBlock,
   emptyCategoryBlock,
   toLightboxItem,
+  mediaCountLabel,
 } from "./core/components.js";
 
 const albumHost = document.getElementById("category-albums");
@@ -128,7 +129,7 @@ function renderAllPhotos(data, category) {
   mount(document.getElementById("category-photos-head"), sectionHead({
     eyebrow: "Every frame",
     title: `${category.shortName} photographs`,
-    text: `${countLabel(photos.length, "photograph", "photographs")} from this collection.`,
+    text: `${mediaCountLabel(photos)} from this collection.`,
   }));
 
   mount(host, renderPhotoGrid(photos, (index, trigger) => lightbox.open(items, index, trigger)));

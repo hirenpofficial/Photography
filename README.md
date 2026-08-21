@@ -19,6 +19,7 @@ HTML or JavaScript to do it.
 - [Adding a new category](#adding-a-new-category)
 - [Adding a new album](#adding-a-new-album)
 - [Adding photographs](#adding-photographs)
+- [Adding a video (YouTube or Vimeo)](#adding-a-video-youtube-or-vimeo)
 - [Image guidance](#image-guidance)
 - [Changing your business details](#changing-your-business-details)
 - [Changing colours and fonts](#changing-colours-and-fonts)
@@ -90,6 +91,8 @@ Then open <http://localhost:8000>.
 ├── images/               Your photographs, one folder per category
 │   └── CREDITS.md        Licence and source of every demo photograph
 ├── assets/               Favicon
+├── tools/
+│   └── fetch-video-posters.py   Downloads poster frames for YouTube/Vimeo films
 ├── robots.txt
 ├── sitemap.xml
 └── .nojekyll             Tells GitHub Pages to serve the files as-is
@@ -216,6 +219,93 @@ A plain string also works as shorthand for `{ "src": "..." }`:
 **Always provide thumbnails for real galleries.** The grid loading sixty
 full-resolution wedding photographs is the single fastest way to make a
 photography site feel slow.
+
+---
+
+## Adding a video (YouTube or Vimeo)
+
+A film goes in the same `images` array as the photographs — it is just another
+entry in the album. Give it a `video` link instead of a `src`:
+
+```json
+{
+  "video": "https://www.youtube.com/watch?v=YOUR_ID",
+  "alt": "Rahul & Priya — wedding highlight film"
+}
+```
+
+That is the whole change. The entry appears in the album, in the category page
+and in the main gallery, with a play badge over it, and opens full screen in the
+same viewer as the photographs.
+
+### Poster frames
+
+Nothing. There is no poster to set and nothing to keep in step: a film's
+thumbnail is fetched from YouTube or Vimeo when its card comes into view, so it
+is always whatever the current thumbnail is on the service. Change it there and
+the site follows with no edit here.
+
+| | How the poster is found | Cost |
+| --- | --- | --- |
+| YouTube | Derived from the video id. Tries the 1280x720 frame, falls back to smaller sizes for older uploads. | No lookup |
+| Vimeo | One public oEmbed call, which returns the poster URL. | One request, cached for the session |
+
+Neither needs an API key or an account, so there is nothing secret to keep out
+of the repository. Vimeo's oEmbed endpoint sends `access-control-allow-origin: *`,
+which is what allows a static site with no backend to call it from the browser.
+
+Resolution is deferred until a card is within 400px of the viewport, and the
+answer is cached in `sessionStorage`, so a gallery of films costs nothing on
+first paint and never looks a film up twice in one visit.
+
+If a lookup fails — Vimeo unreachable, a private or deleted video — the card
+keeps the studio placeholder and logs a warning. Nothing breaks.
+
+### Pinning a poster instead
+
+Give an entry a `thumbnail` and that wins, with no lookup at all:
+
+```json
+{
+  "video": "https://vimeo.com/123456789",
+  "thumbnail": "images/events/sangeet/thumbs/film.webp",
+  "alt": "Sangeet Nights — the full film"
+}
+```
+
+Worth doing when you want a specific frame rather than the service's choice, or
+when you want zero third-party requests. `tools/fetch-video-posters.py` will
+download the current posters and write those paths in for you:
+
+```bash
+python tools/fetch-video-posters.py
+```
+
+The trade-off is the obvious one: a pinned poster is a copy, so it goes stale if
+you change the thumbnail on YouTube or Vimeo later. Re-run with `--force` to
+refresh.
+
+### What this means for privacy
+
+With posters resolved at view time, a visitor's browser does contact
+`i.ytimg.com` or `vimeo.com` for the cards they actually scroll to. Pin the
+posters with the tool above if you would rather it contacted nobody.
+
+Either way, **the player itself is only created when someone presses play**, and
+it is destroyed again when the viewer is closed or paged — so a film can never
+keep playing behind a closed viewer. YouTube is embedded through
+`youtube-nocookie.com` and Vimeo with `dnt=1`.
+
+### Counting
+
+Films are counted separately from photographs, so an album reads
+"7 photos - 1 film" rather than claiming eight photographs.
+
+### The demo videos
+
+The two videos in the sample data are Blender Foundation open movies
+(CC-BY) — a placeholder in exactly the way the demo photographs are. Replace
+both with your own films.
 
 ---
 
@@ -364,6 +454,13 @@ shown rather than an empty section.
 
 A category with `"albums": []` renders a "New stories coming soon" panel with an
 enquiry button, and is hidden from the gallery filter chips. No errors.
+
+### Videos
+
+A `video` link is recognised for YouTube and Vimeo and rendered as a playable
+frame. The player is created on open and destroyed on close, and an unreadable
+or unrecognised link simply falls back to being skipped rather than breaking
+the album.
 
 ### Missing images
 
