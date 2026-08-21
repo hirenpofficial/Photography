@@ -673,18 +673,34 @@ body:not(.has-transparent-header) .site-main { padding-top: var(--header-height)
 .contact-grid { display: grid; gap: clamp(2.5rem, 5vw, 5rem); }
 @media (min-width: 992px) { .contact-grid { grid-template-columns: 0.9fr 1.1fr; } }
 .contact-list { display: grid; gap: 0; margin-top: 2rem; }
-.contact-list a, .contact-list div {
-  display: flex; align-items: flex-start; gap: 1.1rem;
-  padding-block: 1.15rem; border-top: 1px solid var(--line);
+/* Child combinator, not a descendant selector: ".contact-list div" would also
+   match anything nested inside a row and give it a second border of its own. */
+.contact-list > a, .contact-list > div {
+  display: flex; align-items: center; gap: 1.1rem;
+  padding-block: 1rem; border-top: 1px solid var(--line);
 }
 .contact-list > :last-child { border-bottom: 1px solid var(--line); }
-.contact-list i { color: var(--accent-color); font-size: 1.15rem; line-height: 1.6; }
-.contact-list .label { display: block; color: var(--muted-color); font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase; }
-.contact-list .value { display: block; margin-top: 0.15rem; color: var(--primary-color); font-size: 1.02rem; }
-.contact-list a:hover .value { color: var(--accent-color); }
-.section-dark .contact-list a, .section-dark .contact-list div { border-color: rgba(255, 255, 255, 0.16); }
+.contact-list .contact-icon {
+  flex: 0 0 auto; display: inline-grid; place-items: center;
+  width: 52px; height: 52px; border: 1px solid var(--line); border-radius: 50%;
+  background: var(--surface); color: var(--accent-color);
+  transition: background-color 0.3s var(--ease), border-color 0.3s var(--ease), color 0.3s var(--ease);
+}
+.contact-list .contact-icon i { font-size: 1.45rem; line-height: 1; }
+/* min-width:0 lets this flex item shrink below its longest word, and
+   overflow-wrap then breaks it. A real client email or a longer opening-hours
+   line is otherwise wide enough to push the row off a phone screen. */
+.contact-list .value {
+  min-width: 0; color: var(--primary-color); font-size: 1.05rem; line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.contact-list a:hover .value, .contact-list a:focus-visible .value { color: var(--accent-color); }
+.contact-list a:hover .contact-icon, .contact-list a:focus-visible .contact-icon {
+  border-color: var(--accent-color); background: var(--accent-color); color: #fff;
+}
+.section-dark .contact-list > a, .section-dark .contact-list > div { border-color: rgba(255, 255, 255, 0.16); }
 .section-dark .contact-list .value { color: #fff; }
-.section-dark .contact-list .label { color: rgba(255, 255, 255, 0.55); }
+.section-dark .contact-list .contact-icon { border-color: rgba(255, 255, 255, 0.22); background: rgba(255, 255, 255, 0.05); }
 
 .form-grid { display: grid; gap: 1.25rem; }
 @media (min-width: 640px) { .form-grid { grid-template-columns: repeat(2, 1fr); } .form-grid .full { grid-column: 1 / -1; } }
@@ -702,6 +718,14 @@ body:not(.has-transparent-header) .site-main { padding-top: var(--header-height)
 .field .error { display: none; margin-top: 0.4rem; color: #a4373a; font-size: 0.78rem; letter-spacing: 0.02em; }
 .field.is-invalid input, .field.is-invalid textarea, .field.is-invalid select { border-color: #a4373a; }
 .field.is-invalid .error { display: block; }
+/* Text for screen readers only. Not display:none or visibility:hidden - both
+   of those remove it from the accessibility tree, which is the one place it
+   still needs to exist. */
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
 .form-note { margin: 0; color: var(--muted-color); font-size: 0.8rem; }
 .form-status { margin: 0; padding: 1rem 1.15rem; border: 1px solid var(--line); font-size: 0.88rem; }
 .form-status.is-success { border-color: #7f9c7f; background: rgba(127, 156, 127, 0.08); }

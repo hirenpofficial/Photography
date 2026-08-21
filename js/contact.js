@@ -64,15 +64,19 @@ function renderDetails(data) {
   const whatsapp = whatsappLink(business);
   const phone = telLink(business);
 
+  /* The label is shown as an icon rather than as text, so it still has to be
+     readable two other ways: a tooltip for a sighted visitor who does not
+     recognise the glyph, and real text for a screen reader, which would
+     otherwise announce a bare phone number with no idea what it is. */
   const row = (iconName, label, value, href, external = false) => {
-    const body = el("div", {}, [
-      el("span", { className: "label", text: label }),
+    const content = [
+      el("span", { className: "contact-icon" }, [icon(iconName)]),
+      el("span", { className: "visually-hidden", text: `${label}: ` }),
       el("span", { className: "value", text: value }),
-    ]);
-    const content = [icon(iconName), body];
+    ];
     return href
-      ? el("a", { href, target: external ? "_blank" : null, rel: external ? "noopener noreferrer" : null }, content)
-      : el("div", {}, content);
+      ? el("a", { href, title: label, target: external ? "_blank" : null, rel: external ? "noopener noreferrer" : null }, content)
+      : el("div", { title: label }, content);
   };
 
   const social = (business.social || []).find((item) => /instagram/i.test(item.label || ""));
